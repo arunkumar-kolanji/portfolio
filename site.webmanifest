@@ -1,0 +1,21 @@
+{
+  "name": "Arun Kumar K — Digital Marketing Executive",
+  "short_name": "Arun Kumar K",
+  "description": "Portfolio of Arun Kumar K, Digital Marketing Executive (SEO, social media, Google & Meta Ads).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

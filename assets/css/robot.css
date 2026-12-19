@@ -1,0 +1,201 @@
+/* =========================================================================
+   Robot companion. Every rule is scoped to .robo; nothing here touches the site.
+   To uninstall: delete this file, robot.js and their two tags in index.html.
+   ========================================================================= */
+.robo {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 20; /* above content (10), below narration button, header and overlays */
+  width: 120px; /* real size is set by robot.js */
+  aspect-ratio: 200 / 250;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  contain: layout style;
+}
+.robo__pop {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s;
+}
+.robo.is-in .robo__pop {
+  transform: none;
+  opacity: 1;
+}
+.robo.is-in.is-tucked .robo__pop {
+  transform: scale(0.78);
+}
+.robo.is-in.is-hopping .robo__pop,
+.robo.is-in.is-away .robo__pop {
+  transform: scale(0);
+  opacity: 0;
+  transition-duration: 0.24s, 0.2s;
+  transition-timing-function: ease-in;
+}
+.robo__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* props pop in and out */
+.robo__prop {
+  opacity: 0;
+  transform: scale(0.4);
+  transform-box: fill-box;
+  transform-origin: 50% 70%;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
+}
+.robo__prop.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+/* technology icons floating around the robot in Skills */
+.robo__icons,
+.robo__fx {
+  position: absolute;
+  inset: 0;
+}
+.robo__icon {
+  position: absolute;
+  width: 21%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #111;
+  border: 1px solid #333;
+  opacity: 0;
+  transform: scale(0.3);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s;
+}
+.robo__icon.is-on {
+  opacity: 1;
+  transform: none;
+}
+.robo__icon svg {
+  width: 58%;
+  height: 58%;
+  animation: robo-float 2.6s ease-in-out infinite;
+}
+.robo__icon:nth-child(1) {
+  left: -6%;
+  top: 2%;
+}
+.robo__icon:nth-child(2) {
+  left: 85%;
+  top: 2%;
+}
+.robo__icon:nth-child(3) {
+  left: 40%;
+  top: -18%;
+}
+.robo__icon:nth-child(2) svg {
+  animation-delay: -0.9s;
+}
+.robo__icon:nth-child(3) svg {
+  animation-delay: -1.7s;
+}
+@keyframes robo-float {
+  50% {
+    transform: translateY(-12%);
+  }
+}
+
+/* short-lived hearts, sparks and symbols (animated by robot.js, then removed) */
+.robo__bit {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  font: 700 14px/1 ui-monospace, monospace;
+  color: #60a5fa;
+  opacity: 0;
+}
+.robo__bit--dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+}
+
+/* mute button by his feet: only there after a hover or a click on the robot */
+.robo__mute {
+  position: absolute;
+  left: -4px;
+  bottom: 2%;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 5px;
+  border: 1px solid #333;
+  border-radius: 50%;
+  background: #111;
+  color: #a5d0ff;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.5);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s, visibility 0.2s;
+}
+.robo.is-in .robo__mute.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+}
+.robo.is-hopping .robo__mute.is-on,
+.robo.is-away .robo__mute.is-on {
+  opacity: 0;
+  visibility: hidden;
+}
+.robo__mute:hover {
+  border-color: #60a5fa;
+}
+.robo__mute:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+.robo__mute::after {
+  content: '';
+  position: absolute;
+  inset: -6px; /* easier to tap */
+}
+.robo__mute svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.robo__mute .robo__spk {
+  fill: currentColor;
+}
+.robo__mute .robo__off,
+.robo__mute.is-muted .robo__on {
+  display: none;
+}
+.robo__mute.is-muted .robo__off {
+  display: inline;
+}
+.robo__mute.is-muted {
+  color: #8c98ac;
+}
+@media (prefers-reduced-motion: reduce) {
+  .robo__mute {
+    transition: none;
+  }
+}
+
+@media print {
+  .robo {
+    display: none;
+  }
+}
